@@ -1,0 +1,13 @@
+node_modules/
+outputs/
+dist/
+Editor.html
+*.exe
+*.pdf
+*.zip
+*.log
+.env*
+*.pfx
+*.pem
+signatures.json
+Recovery/

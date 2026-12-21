@@ -1,0 +1,15 @@
+const fs=require('fs');
+const bridge=`
+async function nativeCall(route,options={}){const r=await fetch(new URL(route,location.href),options);if(!r.ok){let message='操作失败';try{message=(await r.json()).error||message;}catch{}throw new Error(message);}return r;}
+function nativeHandle(info){if(!info)throw new DOMException('已取消','AbortError');return {name:info.name,path:info.path,getFile:async()=>new File([await (await nativeCall('file/'+info.token)).arrayBuffer()],info.name,{type:'application/pdf'}),createWritable:async()=>{let buffer;return {write:async bytes=>{buffer=bytes;},close:async()=>{await nativeCall('write/'+info.token,{method:'POST',body:buffer});}}}};}
+window.showOpenFilePicker=async(options={})=>{const result=await (await nativeCall('open'+(options.multiple?'?multiple=1':''),{method:'POST'})).json();if(!result)throw new DOMException('已取消','AbortError');return (Array.isArray(result)?result:[result]).map(nativeHandle);};
+window.showSaveFilePicker=async options=>nativeHandle(await (await nativeCall('save-as?name='+encodeURIComponent(options.suggestedName||'文档.pdf'),{method:'POST'})).json());
+setInterval(()=>nativeCall('ping').catch(()=>{}),10000);
+try{localStorage.setItem('pdfEditorSignatures',JSON.stringify(await (await nativeCall('signatures')).json()));}catch{}
+`;
+let html=fs.readFileSync('outputs/pdf编辑/pdf编辑.html','utf8'),app=fs.readFileSync('app.js','utf8');let nativeApp=app.replace("localStorage.setItem('pdfEditorSignatures',JSON.stringify(signatureLibrary));", "localStorage.setItem('pdfEditorSignatures',JSON.stringify(signatureLibrary));nativeCall('signatures',{method:'POST',body:JSON.stringify(signatureLibrary)}).catch(()=>toast('签名保存失败，请重试'));" );nativeApp+='\n'+fs.readFileSync('window-bridge.js','utf8')+'\n'+fs.readFileSync('ai-bridge.js','utf8')+'\n'+fs.readFileSync('ocr-bridge.js','utf8');
+nativeApp+=`\ntry{await receiveDetachedDocument();const info=await (await nativeCall('initial')).json();if(info){const handle=nativeHandle(info);await load(await handle.getFile(),0,handle);await nativeFocusEditor();}}catch(e){toast('打开失败：'+e.message);}\n`;
+nativeApp+=`\nlet incomingBusy=false;setInterval(async()=>{if(incomingBusy||state.busy||tabSwitchBusy||aiWorking)return;incomingBusy=true;try{const items=await (await nativeCall('pending')).json();for(const info of items){const handle=nativeHandle(info);await addDocumentTab(await handle.getFile(),handle);}}catch{}finally{incomingBusy=false;}},250);\n`;
+nativeApp+='\n'+fs.readFileSync('recovery.js','utf8');
+nativeApp=nativeApp.replaceAll('await addDocumentTab(await handle.getFile(),handle)','await addDocumentTab(null,handle)');
+if(!html.includes(app))throw Error('App source mismatch');html=html.replace(app,()=>bridge+nativeApp);html=html.replace(/<title>[^<]*<\/title>/i,'<title>PDF编辑</title>');const iconTag='<link rel="icon" type="image/png" href="data:image/png;base64,'+fs.readFileSync('icon.png').toString('base64')+'">';html=html.replace(/<!doctype html>/i,match=>match+iconTag);fs.writeFileSync('Editor.html',html);
