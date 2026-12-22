@@ -1,8 +1,10 @@
-# PDF 编辑 · 简体中文版
+# PDF 编辑器 · Local PDF Editor
 
-[English](README.md) · [下载最新版](https://github.com/Xia-90090/local-pdf-editor/releases/latest) · [MIT 许可](LICENSE)
+[简体中文](README.md) | [English](README.en.md) | [下载最新版](https://github.com/Xia-90090/local-pdf-editor/releases/latest) | [MIT 许可](LICENSE)
 
-这是一款简体中文界面的 Windows PDF 编辑器。你可以调整页序、添加批注和手写签名，也可以在本机识别并搜索扫描件中的文字。
+一款适用于 Windows 的本地 PDF 编辑器，支持页面整理、文字批注、手写签名和离线 OCR 文字识别。
+
+无需上传文件，即可在本机完成日常 PDF 编辑。
 
 ![在《城市骑行指南》中搜索“滨河绿道”，匹配文字在页面中高亮显示](pdf-search.jpg)
 
