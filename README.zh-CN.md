@@ -4,6 +4,15 @@
 
 适用于 Windows 的中文桌面 PDF 编辑器。日常编辑、页面整理和扫描件文字识别都可以在本机完成。
 
+## 可选的环境检测
+
+**需要安装 Microsoft Edge 浏览器**，无需设为默认浏览器。编辑器在 Windows 标准程序目录中查找 Edge。仅有 WebView2 时，请另装 [Microsoft Edge](https://www.microsoft.com/edge/download)。
+
+- 下载 [环境检测工具 ZIP](https://github.com/Xia-90090/local-pdf-editor/releases/download/v1.8.1/LocalPDFEditor-Check.zip)，解压后双击 **CheckEnvironment.cmd**。已下载最新源码的用户可直接双击根目录中的[同名脚本](CheckEnvironment.cmd)。
+- 检测完全自愿。安装时不会运行，工具也不会安装组件、修改设置、读取 PDF 或上传结果。检测需要 Windows PowerShell，结果按系统界面语言显示中文或英文。
+- **[OK]** 表示找到对应组件，**[!]** 表示未满足建议配置，**[?]** 表示无法确认。请按需检查 64 位 Windows 10/11、Edge 和 [.NET Framework 4.8 或更高版本](https://dotnet.microsoft.com/download/dotnet-framework/net48)。检测只检查组件和版本，不测试实际启动。
+- OCR 语言包仅用于扫描件识别。缺少语言时可在 Windows 语言设置中添加。日常编辑无需 Codex 或 Node.js。
+
 ## 安装与移除
 
 1. 使用 64 位 Windows 10 或 11，需有 Microsoft Edge 和 .NET Framework 4.8。先保存文件并关闭旧版窗口。

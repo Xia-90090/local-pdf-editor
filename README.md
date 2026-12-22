@@ -4,6 +4,15 @@
 
 A Windows desktop editor with a Simplified Chinese interface. Organize pages, annotate a document and search scanned text without uploading the PDF for ordinary editing.
 
+## Optional system check
+
+**Microsoft Edge is required.** It does not have to be your default browser. The editor looks for Edge in standard Windows program folders. If you only have WebView2, install [Microsoft Edge](https://www.microsoft.com/edge/download).
+
+- Download the [system check ZIP](https://github.com/Xia-90090/local-pdf-editor/releases/download/v1.8.1/LocalPDFEditor-Check.zip), extract it and double-click **CheckEnvironment.cmd**. The [same script](CheckEnvironment.cmd) is in the latest source tree.
+- The installer never runs this check. It uses Windows PowerShell, displays results in Chinese or English, and does not install anything, change settings, read PDFs or upload results.
+- **[OK]** means detected, **[!]** indicates a missing prerequisite or unsupported configuration, and **[?]** means the check was inconclusive. Check for 64-bit Windows 10/11, Edge and [.NET Framework 4.8 or later](https://dotnet.microsoft.com/download/dotnet-framework/net48). This checks components and versions only.
+- OCR languages are optional. Add missing OCR components in Windows language settings for scans. Basic editing requires neither Codex nor Node.js.
+
 ## Install on Windows
 
 1. Use 64-bit Windows 10 or 11 with Microsoft Edge and .NET Framework 4.8. Close older editor windows after saving.
